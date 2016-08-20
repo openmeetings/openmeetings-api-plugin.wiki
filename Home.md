@@ -87,7 +87,7 @@ as http://openmeetings.apache.org/openmeetings-db/apidocs/org/apache/openmeeting
 			}
 
 ### Create and display a room to enter
-Create a room
+* Create a room
 externalType/externalId are both strings and both required parameters
 
 		function getRoom(&$openmeetings) {
@@ -109,7 +109,7 @@ externalType/externalId are both strings and both required parameters
 			);
 		}
 
-How to display room:  Create instance of OmGateway:  Renderer.php 
+* How to display room:  Create instance of OmGateway:  Renderer.php 
 ($gateway->getSecureHash)
 
 		$gateway = new OmGateway(getOmConfig());
@@ -142,5 +142,5 @@ How to display room:  Create instance of OmGateway:  Renderer.php
 		$out .= $this->_footer($openmeetings);
 		return $out;
 	}
-Open or enter OM room 
+* Open or enter OM room 
 "http://localhost:5080/openmeetings/swf?&secureHash=" . $hash . "&scopeRoomId=" . $room_id . "&language=" . $language;
