@@ -90,7 +90,7 @@ function getSecureHash($user, $options) {
 Create a room
 externalType/externalId are both strings and both required parameters
 
-function getRoom(&$openmeetings) {
+		function getRoom(&$openmeetings) {
 	setRoomName($openmeetings);
 	return array(
 			'id' => $openmeetings->room_id > 0 ? $openmeetings->room_id : null
