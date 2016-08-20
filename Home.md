@@ -8,8 +8,8 @@
 ## Logical steps
 ### Create a Login page
 •	Create a configuration file/page 
-o	add OM URL
-o	add user credentials of user with soap privileges:  There is only ONE OM-SOAP user in the OM system.  Register a user in OM with the credentials you already have (preferably with the PHP API).  Store OM-SOAP user credentials somewhere.  
+add OM URL
+add user credentials of user with soap privileges:  There is only ONE OM-SOAP user in the OM system.  Register a user in OM with the credentials you already have (preferably with the PHP API).  Store OM-SOAP user credentials somewhere.  
 ### Get Session ID
 •	Every user of the product portal logs in to OM using that single OM-SOAP user.  Get the SessionID with the PHP API.  Every user saves this authenticated sid.
 •	Generate a hash for the currently logged in user. (you only need some unique id for that).  
