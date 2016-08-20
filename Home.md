@@ -31,29 +31,29 @@ OmRoomManager.php:  PHP API is updated to work with OM 3.1
 ### Create config array
 Find the Config files 
 "User" and "Pass" is the global Openmeetings Soap User 
-function getOmConfig() {
-	global $CFG;
-	return array(
-			"protocol" => $CFG->openmeetings_protocol,
-			"host" => $CFG->openmeetings_host,
-			"port" => $CFG->openmeetings_port,
-			"context" => $CFG->openmeetings_context,
-			"user" => $CFG->openmeetings_user,
-			"pass" => $CFG->openmeetings_pass,
-			"module" => $CFG->openmeetings_moduleKey 
-	);
-}
+		function getOmConfig() {
+			global $CFG;
+			return array(
+					"protocol" => $CFG->openmeetings_protocol,
+					"host" => $CFG->openmeetings_host,
+					"port" => $CFG->openmeetings_port,
+					"context" => $CFG->openmeetings_context,
+					"user" => $CFG->openmeetings_user,
+					"pass" => $CFG->openmeetings_pass,
+					"module" => $CFG->openmeetings_moduleKey 
+			);
+		}
 
 ### Get Room Hash for the User to login
 use the OmGateway with the config, to get an ssid, from the default user (which has Login/Room/Soap access).
 getUser
 call http://openmeetings.apache.org/openmeetings-webservice/apidocs/org/apache/openmeetings/webservice/UserWebService.html#login(java.lang.String,%20java.lang.String)
 
-function getOmUser($gateway) {
-	global $USER;
-	$pictureUrl = moodle_url::make_pluginfile_url(context_user::instance($USER->id)->id, 'user', 'icon', NULL, '/', 'f2')->out(false);
-	return $gateway->getUser($USER->username, $USER->firstname, $USER->lastname, $pictureUrl, $USER->email, $USER->id);
-}
+		function getOmUser($gateway) {
+			global $USER;
+			$pictureUrl = moodle_url::make_pluginfile_url(context_user::instance($USER->id)->id, 'user', 'icon', NULL, '/', 'f2')->out(false);
+			return $gateway->getUser($USER->username, $USER->firstname, $USER->lastname, $pictureUrl, $USER->email, $USER->id);
+		}
 getSecureHash
 Check result
 in case http://openmeetings.apache.org/openmeetings-db/apidocs/org/apache/openmeetings/db/dto/basic/ServiceResult.html#getType() == SUCCESS
@@ -62,29 +62,29 @@ Get SID
 you will get SID 
 as http://openmeetings.apache.org/openmeetings-db/apidocs/org/apache/openmeetings/db/dto/basic/ServiceResult.html#getMessage()
 
-function getSecureHash($user, $options) {
-		$rest = new OmRestService();
-		$response = $rest->call(
-				$this->getRestUrl("user") . "hash"
-				, RestMethod::POST
-				, $this->sessionId
-				, http_build_query(array("user" => json_encode($user), "options" => json_encode($options)), '', '&')
-				, null
-				, "serviceResult"
-			);
-		if ($rest->isError()) {
-			echo '<h2>Fault (Service error)</h2><pre>';
-			print_r($rest->getMessage());
-			echo '</pre>';
-		} else {
-			if ($response["type"] == "SUCCESS") {
-				return $response["message"];
-			} else {
-				echo '<h2>Error While signing into OpenMeetings, please check credentials</h2><pre>' . $response["code"] . '</pre>';
+		function getSecureHash($user, $options) {
+				$rest = new OmRestService();
+				$response = $rest->call(
+						$this->getRestUrl("user") . "hash"
+						, RestMethod::POST
+						, $this->sessionId
+						, http_build_query(array("user" => json_encode($user), "options" => json_encode($options)), '', '&')
+						, null
+						, "serviceResult"
+					);
+				if ($rest->isError()) {
+					echo '<h2>Fault (Service error)</h2><pre>';
+					print_r($rest->getMessage());
+					echo '</pre>';
+				} else {
+					if ($response["type"] == "SUCCESS") {
+						return $response["message"];
+					} else {
+						echo '<h2>Error While signing into OpenMeetings, please check credentials</h2><pre>' . $response["code"] . '</pre>';
+					}
+				}
+				return -1;
 			}
-		}
-		return -1;
-	}
 
 ### Create and display a room to enter
 Create a room
