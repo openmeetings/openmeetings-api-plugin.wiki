@@ -91,23 +91,23 @@ Create a room
 externalType/externalId are both strings and both required parameters
 
 		function getRoom(&$openmeetings) {
-	setRoomName($openmeetings);
-	return array(
-			'id' => $openmeetings->room_id > 0 ? $openmeetings->room_id : null
-			, 'name' => $openmeetings->roomname
-			, 'comment' => 'Created by SOAP-Gateway'
-			, 'type' => $openmeetings->type
-			, 'numberOfPartizipants' => $openmeetings->max_user
-			, 'isPublic' => false
-			, 'appointment' => false
-			, 'moderated' => 1 == $openmeetings->is_moderated_room
-			, 'audioOnly' => false
-			, 'allowUserQuestions' => true
-			, 'allowRecording' => 1 == $openmeetings->allow_recording
-			, 'chatHidden' => 1 == $openmeetings->chat_hidden
-			, 'externalId' => $openmeetings->instance
-	);
-}
+			setRoomName($openmeetings);
+			return array(
+					'id' => $openmeetings->room_id > 0 ? $openmeetings->room_id : null
+					, 'name' => $openmeetings->roomname
+					, 'comment' => 'Created by SOAP-Gateway'
+					, 'type' => $openmeetings->type
+					, 'numberOfPartizipants' => $openmeetings->max_user
+					, 'isPublic' => false
+					, 'appointment' => false
+					, 'moderated' => 1 == $openmeetings->is_moderated_room
+					, 'audioOnly' => false
+					, 'allowUserQuestions' => true
+					, 'allowRecording' => 1 == $openmeetings->allow_recording
+					, 'chatHidden' => 1 == $openmeetings->chat_hidden
+					, 'externalId' => $openmeetings->instance
+			);
+		}
 
 How to display room:  Create instance of OmGateway:  Renderer.php 
 ($gateway->getSecureHash)
