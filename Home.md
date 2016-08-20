@@ -24,13 +24,13 @@ Create page/function you are going to call to enter OM room.  In this function
 
 ## Detailed Steps
 ### Append the API files to the root directory of your product portal
-OmGateway.php	Api is updated to work better with all versions of PHP	
-OmRestService.php:  Api is updated to work better with all versions of PHP	
-OmRoomManager.php:  PHP API is updated to work with OM 3.1
+* OmGateway.php	Api is updated to work better with all versions of PHP	
+* OmRestService.php:  Api is updated to work better with all versions of PHP	
+* OmRoomManager.php:  PHP API is updated to work with OM 3.1
 
 ### Create config array
-Find the Config files 
-"User" and "Pass" is the global Openmeetings Soap User 
+* Find the Config files 
+* "User" and "Pass" is the global Openmeetings Soap User 
 		function getOmConfig() {
 			global $CFG;
 			return array(
