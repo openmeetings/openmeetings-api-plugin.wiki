@@ -46,7 +46,7 @@ Create page/function you are going to call to enter OM room.  In this function
 
 ### Get Room Hash for the User to login
 use the OmGateway with the config, to get an ssid, from the default user (which has Login/Room/Soap access).
-getUser
+* getUser
 call http://openmeetings.apache.org/openmeetings-webservice/apidocs/org/apache/openmeetings/webservice/UserWebService.html#login(java.lang.String,%20java.lang.String)
 
 		function getOmUser($gateway) {
@@ -54,11 +54,11 @@ call http://openmeetings.apache.org/openmeetings-webservice/apidocs/org/apache/o
 			$pictureUrl = moodle_url::make_pluginfile_url(context_user::instance($USER->id)->id, 'user', 'icon', NULL, '/', 'f2')->out(false);
 			return $gateway->getUser($USER->username, $USER->firstname, $USER->lastname, $pictureUrl, $USER->email, $USER->id);
 		}
-getSecureHash
-Check result
+* getSecureHash
++ Check result
 in case http://openmeetings.apache.org/openmeetings-db/apidocs/org/apache/openmeetings/db/dto/basic/ServiceResult.html#getType() == SUCCESS
 
-Get SID
++ Get SID
 you will get SID 
 as http://openmeetings.apache.org/openmeetings-db/apidocs/org/apache/openmeetings/db/dto/basic/ServiceResult.html#getMessage()
 
