@@ -143,5 +143,6 @@ externalType/externalId are both strings and both required parameters
 		$out .= $this->_footer($openmeetings);
 		return $out;
 	}
-* Open or enter OM room 
+* Open or enter OM room
+
 "http://localhost:5080/openmeetings/swf?&secureHash=" . $hash . "&scopeRoomId=" . $room_id . "&language=" . $language;
