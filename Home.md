@@ -30,7 +30,8 @@ Create page/function you are going to call to enter OpenMeetings virtual confere
 
 ### Create config array
 * Find the Config files 
-* "User" and "Pass" is the global Openmeetings Soap User 
+* "User" and "Pass" is the global Openmeetings Soap User
+
 		function getOmConfig() {
 			global $CFG;
 			return array(
