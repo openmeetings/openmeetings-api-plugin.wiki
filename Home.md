@@ -11,16 +11,16 @@
 add OM URL
 add user credentials of user with soap privileges:  There is only one OM-SOAP user in the OpenMeetings product.  Register a user in OpenMeetings with the credentials you already have (preferably with the PHP API).  Store OpenMeetings-SOAP user credentials somewhere.  
 ### Get Session ID
-•	Every user of the product portal logs in to OM using that single OpenMeetings-SOAP user.  Get the SessionID with the PHP API.  Every user saves this authenticated sid.
-•	Generate a hash for the currently logged in user. (you only need some unique id for that).  
+* Every user of the product portal logs in to OM using that single OpenMeetings-SOAP user.  Get the SessionID with the PHP API.  Every user saves this authenticated sid.
+* Generate a hash for the currently logged in user. (you only need some unique id for that).  
 call the following
 http://openmeetings.apache.org/openmeetings-webservice/apidocs/org/apache/openmeetings/webservice/UserWebService.html#getRoomHash(java.lang.String,%20org.apache.openmeetings.db.dto.user.ExternalUserDTO,%20org.apache.openmeetings.db.dto.room.RoomOptionsDTO)
 ### Create a OpenMeetings virtual conference room
-•	With that sid, create a room or use public room.  Join the room with the PHP API.
+* With that sid, create a room or use public room.  Join the room with the PHP API.
 Create page/function you are going to call to enter OpenMeetings virtual conference room.  In this function
    a) call /user/login (providing SOAP user credentials)
    b) call /user/hash (providing current user details inside "ExternalUserDTO user" parameter
-•	Then open or enter the OM room or watch recording by using the generated hash.  
+* Then open or enter the OM room or watch recording by using the generated hash.  
 
 ## Detailed Steps
 ### Append the API files to the root directory of your product portal
