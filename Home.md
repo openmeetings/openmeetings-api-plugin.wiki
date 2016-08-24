@@ -16,7 +16,7 @@ add user credentials of user with soap privileges:  There is only one OM-SOAP us
 call the following
 http://openmeetings.apache.org/openmeetings-webservice/apidocs/org/apache/openmeetings/webservice/UserWebService.html#getRoomHash(java.lang.String,%20org.apache.openmeetings.db.dto.user.ExternalUserDTO,%20org.apache.openmeetings.db.dto.room.RoomOptionsDTO)
 
-### Create a OpenMeetings virtual conference room
+### Create an OpenMeetings virtual conference room
 * With that sid, create a room or use public room.  Join the room with the PHP API.
 Create page/function you are going to call to enter OpenMeetings virtual conference room.  In this function
    a) call /user/login (providing SOAP user credentials)
