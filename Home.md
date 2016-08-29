@@ -30,120 +30,69 @@ Create page/function you are going to call to enter OpenMeetings virtual confere
 * OmRoomManager.php:  PHP API is updated to work with OM 3.1
 
 ### Create config array
-* Find the Config files 
+* You need to create config file with these parameters (or store it in the DB) 
 * "User" and "Pass" is the global Openmeetings Soap User
+```PHP
+	function getOmConfig() {
+		return array(
+			"protocol" => "http",
+			"host" => "localhost",
+			"port" => "5080",
+			"context" => "openmeetings",
+			"user" => "soapuser",
+			"pass" => "12345",
+			"module" => "MyCms" 
+		);
+	}
+```
+### Get Room Hash for the User to enter
+use the OmGateway with the config, to get authorized SID for the user with Soap access.
+call `OmGateway::login` method
+```PHP
+	$gateway = new OmGateway(getOmConfig());
+	if ($gateway->login()) {
+		// do some logic gere
+	} else {
+		// notify user on bad config
+	}
+```
+### Create a room to enter
+* Create a room array (`externalId` is required parameter, `externalType` will be set to `module` from config)
+```PHP
+	function getRoom() {
+		return array(
+			'id' => null // stored room_id can be used here
+			, 'name' => 'My CMS room'
+			, 'comment' => 'Created by SOAP-Gateway'
+			, 'type' => 'restricted' // interview/conference
+			, 'numberOfPartizipants' => 16
+			, 'isPublic' => false
+			, 'appointment' => false
+			, 'moderated' => true
+			, 'audioOnly' => false
+			, 'allowUserQuestions' => true
+			, 'allowRecording' => true
+			, 'chatHidden' => true
+			, 'externalId' => 'room_id_in_my_cms'
+		);
+	}
+```
+* call `OmGateway::updateRoom` method
+```PHP
+	global $gateway;
+	$room_id = $gateway->updateRoom(getRoom()); //store it somewhere to reuse
+```
+* create user array by calling `OmGateway::getUser($login, $firstname, $lastname, $profilePictureUrl, $email, $userId)`
 
-		function getOmConfig() {
-			global $CFG;
-			return array(
-					"protocol" => $CFG->openmeetings_protocol,
-					"host" => $CFG->openmeetings_host,
-					"port" => $CFG->openmeetings_port,
-					"context" => $CFG->openmeetings_context,
-					"user" => $CFG->openmeetings_user,
-					"pass" => $CFG->openmeetings_pass,
-					"module" => $CFG->openmeetings_moduleKey 
-			);
-		}
-
-### Get Room Hash for the User to login
-use the OmGateway with the config, to get an ssid, from the default user (which has Login/Room/Soap access).
-* getUser
-call http://openmeetings.apache.org/openmeetings-webservice/apidocs/org/apache/openmeetings/webservice/UserWebService.html#login(java.lang.String,%20java.lang.String)
-
-		function getOmUser($gateway) {
-			global $USER;
-			$pictureUrl = moodle_url::make_pluginfile_url(context_user::instance($USER->id)->id, 'user', 'icon', NULL, '/', 'f2')->out(false);
-			return $gateway->getUser($USER->username, $USER->firstname, $USER->lastname, $pictureUrl, $USER->email, $USER->id);
-		}
-* getSecureHash
+* create options array:
+```PHP
+	array("roomId" => $room_id, "moderator" => true, "allowRecording" => true)
+```
+* Call `OmGateway::getSecureHash($user, $options)`
 + Check result
 in case http://openmeetings.apache.org/openmeetings-db/apidocs/org/apache/openmeetings/db/dto/basic/ServiceResult.html#getType() == SUCCESS
 
-+ Get SID
-you will get SID 
-as http://openmeetings.apache.org/openmeetings-db/apidocs/org/apache/openmeetings/db/dto/basic/ServiceResult.html#getMessage()
-
-		function getSecureHash($user, $options) {
-				$rest = new OmRestService();
-				$response = $rest->call(
-						$this->getRestUrl("user") . "hash"
-						, RestMethod::POST
-						, $this->sessionId
-						, http_build_query(array("user" => json_encode($user), "options" => json_encode($options)), '', '&')
-						, null
-						, "serviceResult"
-					);
-				if ($rest->isError()) {
-					echo '<h2>Fault (Service error)</h2><pre>';
-					print_r($rest->getMessage());
-					echo '</pre>';
-				} else {
-					if ($response["type"] == "SUCCESS") {
-						return $response["message"];
-					} else {
-						echo '<h2>Error While signing into OpenMeetings, please check credentials</h2><pre>' . $response["code"] . '</pre>';
-					}
-				}
-				return -1;
-			}
-
-### Create and display a room to enter
-* Create a room
-externalType/externalId are both strings and both required parameters
-
-		function getRoom(&$openmeetings) {
-			setRoomName($openmeetings);
-			return array(
-					'id' => $openmeetings->room_id > 0 ? $openmeetings->room_id : null
-					, 'name' => $openmeetings->roomname
-					, 'comment' => 'Created by SOAP-Gateway'
-					, 'type' => $openmeetings->type
-					, 'numberOfPartizipants' => $openmeetings->max_user
-					, 'isPublic' => false
-					, 'appointment' => false
-					, 'moderated' => 1 == $openmeetings->is_moderated_room
-					, 'audioOnly' => false
-					, 'allowUserQuestions' => true
-					, 'allowRecording' => 1 == $openmeetings->allow_recording
-					, 'chatHidden' => 1 == $openmeetings->chat_hidden
-					, 'externalId' => $openmeetings->instance
-			);
-		}
-
-* How to display room:  Create instance of OmGateway:  Renderer.php 
-($gateway->getSecureHash)
-
-		$gateway = new OmGateway(getOmConfig());
-		if ($gateway->login()) {
-			$allowRecording = $openmeetings->om->allow_recording != 2;
-			if ($openmeetings->om->is_moderated_room == 3) {
-				$becomemoderator = true;
-			}
-			// Simulate the User automatically
-			if ($openmeetings->om->type != 'recording') {
-				$hash = getOmHash($gateway, array("roomId" => $openmeetings->om->room_id, "moderator" => $becomemoderator, "allowRecording" => $allowRecording));
-				$url = $gateway->getUrl() . "/swf?&secureHash=" . $hash
-					. "&scopeRoomId=" . $openmeetings->om->room_id
-					. "&language=" . $openmeetings->om->language;
-			} else {
-				$hash = getOmHash($gateway, array("recordingId" => $openmeetings->om->room_recording_id));
-				$url = $gateway->getUrl() . "/recording/" . $hash;
-			}
-			if ($hash != "") {
-				$height = $openmeetings->om->whole_window > 0 ? "100%" : "640px";
-				$out .= html_writer::empty_tag("iframe", array(
-						"src" => $url,
-						"class" => "openmeetings" . ($openmeetings->om->whole_window > 0 ? " wholeWindow" : "")
-				));
-			}
-		} else {
-			echo "Could not login User to OpenMeetings, check your OpenMeetings Module Configuration";
-			exit();
-		}
-		$out .= $this->_footer($openmeetings);
-		return $out;
-	}
 * Open or enter OM room
-
-"http://localhost:5080/openmeetings/swf?&secureHash=" . $hash . "&scopeRoomId=" . $room_id . "&language=" . $language;
+```PHP
+	$gateway.getUrl() ."/hash?&secureHash=" . $hash . "&scopeRoomId=" . $room_id . "&language=" . $language;
+```
